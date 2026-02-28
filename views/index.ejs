@@ -1,0 +1,105 @@
+<%- include('partials/header', { title: 'OSGB' }) %>
+<section class="hero">
+  <h1>İş Sağlığı ve Güvenliği, Apple tarzı netlikte.</h1>
+  <p>İşyeri hekimliği, İSG uzmanı, hemşire, işe giriş muayeneleri, mobil tarama ve ilk yardım hizmetleri.</p>
+</section>
+<section class="card">
+  <h2>Hızlı Teklif Al</h2>
+  <form method="post" action="/quote" class="form">
+    <div class="row">
+      <div class="field">
+        <label>Ad Soyad</label>
+        <input name="adsoyad" required>
+      </div>
+      <div class="field">
+        <label>E-posta</label>
+        <input type="email" name="email" required>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Firma</label>
+        <input name="firma" required>
+      </div>
+      <div class="field">
+        <label>Hizmet</label>
+        <select name="hizmet" required>
+          <% Object.entries(services).forEach(([k,v]) => { %>
+            <option value="<%= k %>"><%= v.name %></option>
+          <% }) %>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Çalışan Sayısı</label>
+        <input type="number" min="1" name="kisiSayisi" required>
+      </div>
+      <div class="field">
+        <label>Tehlike Sınıfı</label>
+        <select name="tehlike" required>
+          <option value="az">Az tehlikeli</option>
+          <option value="tehlikeli">Tehlikeli</option>
+          <option value="cok">Çok tehlikeli</option>
+        </select>
+      </div>
+    </div>
+    <div id="mobilTaramaFields" class="card" style="display:none;margin-top:8px;">
+      <h3>Mobil Sağlık Taraması Alt Testler</h3>
+      <div class="grid-2">
+        <div class="field"><label>Hemogram (kişi)</label><input type="number" min="0" name="hemogram"></div>
+        <div class="field"><label>Akciğer Grafi (kişi)</label><input type="number" min="0" name="akciger"></div>
+        <div class="field"><label>Odyometri (kişi)</label><input type="number" min="0" name="odyometri"></div>
+        <div class="field"><label>SFT (kişi)</label><input type="number" min="0" name="sft"></div>
+        <div class="field"><label>EKG (kişi)</label><input type="number" min="0" name="ekg"></div>
+        <div class="field"><label>Göz Muayenesi (kişi)</label><input type="number" min="0" name="goz"></div>
+        <div class="field"><label>AST/ALT (kişi)</label><input type="number" min="0" name="astalt"></div>
+        <div class="field"><label>Üre/Kreatin (kişi)</label><input type="number" min="0" name="urekreatin"></div>
+      </div>
+    </div>
+    <div id="iseGirisFields" class="card" style="display:none;margin-top:8px;">
+      <h3>İşe Giriş Muayenesi Alt Testler</h3>
+      <div class="grid-2">
+        <div class="field"><label>Hemogram (kişi)</label><input type="number" min="0" name="iseGirisHemogram"></div>
+        <div class="field"><label>Akciğer Grafi (kişi)</label><input type="number" min="0" name="iseGirisAkciger"></div>
+        <div class="field"><label>Odyometri (kişi)</label><input type="number" min="0" name="iseGirisOdyometri"></div>
+        <div class="field"><label>SFT (kişi)</label><input type="number" min="0" name="iseGirisSft"></div>
+        <div class="field"><label>EKG (kişi)</label><input type="number" min="0" name="iseGirisEkg"></div>
+        <div class="field"><label>Göz Muayenesi (kişi)</label><input type="number" min="0" name="iseGirisGoz"></div>
+        <div class="field"><label>AST/ALT (kişi)</label><input type="number" min="0" name="iseGirisAstalt"></div>
+        <div class="field"><label>Üre/Kreatin (kişi)</label><input type="number" min="0" name="iseGirisUrekreatin"></div>
+      </div>
+    </div>
+    <div id="ilkYardimFields" class="card" style="display:none;margin-top:8px;">
+      <h3>İlk Yardım Eğitimleri</h3>
+      <div class="grid-2">
+        <div class="field"><label>Temel İlk Yardım (kişi)</label><input type="number" min="0" name="ilkYardimTemel"></div>
+        <div class="field"><label>Yenileme İlk Yardım (kişi)</label><input type="number" min="0" name="ilkYardimYenileme"></div>
+      </div>
+    </div>
+    <button class="btn">Teklifi Hesapla ve Gönder</button>
+  </form>
+</section>
+<section class="grid">
+  <% Object.entries(services).forEach(([k,v]) => { %>
+    <a class="tile" href="/services/<%= k %>">
+      <h3><%= v.name %></h3>
+      <p>Detayları incele</p>
+    </a>
+  <% }) %>
+</section>
+<%- include('partials/footer') %>
+<script>
+  const sel = document.getElementById('hizmetSelect')
+  const mobil = document.getElementById('mobilTaramaFields')
+  const ise = document.getElementById('iseGirisFields')
+  const ilk = document.getElementById('ilkYardimFields')
+  function toggle() {
+    const v = sel.value
+    mobil.style.display = v === 'mobil-saglik-taramasi' ? '' : 'none'
+    ise.style.display = v === 'ise-giris-muayenesi' ? '' : 'none'
+    ilk.style.display = v === 'ilk-yardim' ? '' : 'none'
+  }
+  sel.addEventListener('change', toggle)
+  toggle()
+</script>

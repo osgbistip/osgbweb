@@ -1,0 +1,35 @@
+{
+  "adminEmail": "",
+  "adminUser": "admin",
+  "adminPasswordPlain": "Asdzxc..",
+  "unitPrices": {
+    "hekimPerHour": 2000,
+    "hekimMinCharge": 4000,
+    "uzmanPerHour": 1500,
+    "uzmanMinCharge": 3000,
+    "hemsirePerHour": 1500,
+    "hemsireMinCharge": 3000,
+    "hemogramPerEmployee": 250,
+    "akcigerPerEmployee": 250,
+    "odyometriPerEmployee": 250,
+    "sftPerEmployee": 250,
+    "ekgPerEmployee": 250,
+    "gozPerEmployee": 250,
+    "astaltPerEmployee": 250,
+    "urekreatinPerEmployee": 250,
+    "iseGirisHemogramPerEmployee": 250,
+    "iseGirisAkcigerPerEmployee": 250,
+    "iseGirisOdyometriPerEmployee": 250,
+    "iseGirisSftPerEmployee": 250,
+    "iseGirisEkgPerEmployee": 250,
+    "iseGirisGozPerEmployee": 250,
+    "iseGirisAstaltPerEmployee": 250,
+    "iseGirisUrekreatinPerEmployee": 250,
+    "ilkYardimTemelPerEmployee": 6000,
+    "ilkYardimYenilemePerEmployee": 3000
+  },
+  "hemsirePolicy": {
+    "enabled": true,
+    "thresholdEmployees": 250
+  }
+}

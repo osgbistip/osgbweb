@@ -1,0 +1,33 @@
+<%- include('../partials/header', { title: 'Teklifler' }) %>
+<section class="card">
+  <h2>Teklifler</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Tarih</th>
+        <th>Müşteri</th>
+        <th>Firma</th>
+        <th>Hizmet</th>
+        <th>Çalışan</th>
+        <th>Tehlike</th>
+        <th>Tutar (TL)</th>
+        <th>E-posta</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% quotes.slice().reverse().forEach(q => { %>
+        <tr>
+          <td><%= new Date(q.createdAt).toLocaleString('tr-TR') %></td>
+          <td><%= q.name %></td>
+          <td><%= q.company %></td>
+          <td><%= services[q.service]?.name || q.service %></td>
+          <td><%= q.employees %></td>
+          <td><%= q.hazard %></td>
+          <td><%= q.amount %></td>
+          <td><%= q.email %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+<%- include('../partials/footer') %>

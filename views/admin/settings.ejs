@@ -1,0 +1,84 @@
+<%- include('../partials/header', { title: 'Ayarlar' }) %>
+<section class="card">
+  <h2>Ayarlar</h2>
+  <form method="post" action="/admin/settings" class="form">
+    <div class="row">
+      <div class="field">
+        <label>Admin kullanıcı adı</label>
+        <input name="adminUser" value="<%= settings.adminUser || 'admin' %>">
+      </div>
+      <div class="field">
+        <label>Yeni admin şifresi</label>
+        <input type="password" name="adminPassword" placeholder="Boş bırakırsanız değişmez">
+      </div>
+      <div class="field">
+        <label>Admin e-posta</label>
+        <input name="adminEmail" value="<%= settings.adminEmail || '' %>">
+      </div>
+      <div class="field">
+        <label>İşyeri Hemşiresi politikası aktif</label>
+        <input type="checkbox" name="hemsireEnabled" <%= settings.hemsirePolicy && settings.hemsirePolicy.enabled ? 'checked' : '' %> >
+      </div>
+      <div class="field">
+        <label>Hemşire eşik (çalışan)</label>
+        <input type="number" name="hemsireThresholdEmployees" value="<%= settings.hemsirePolicy ? settings.hemsirePolicy.thresholdEmployees : 0 %>">
+      </div>
+    </div>
+    <h3>Saatlik Ücretler ve Min. Tutarlar</h3>
+    <div class="grid-2">
+      <div class="field">
+        <label>Hekim / saat (TL)</label>
+        <input type="number" step="0.01" name="hekimPerHour" value="<%= settings.unitPrices.hekimPerHour || 0 %>">
+      </div>
+      <div class="field">
+        <label>Hekim min. tutar (TL)</label>
+        <input type="number" step="0.01" name="hekimMinCharge" value="<%= settings.unitPrices.hekimMinCharge || 0 %>">
+      </div>
+      <div class="field">
+        <label>İSG Uzmanı / saat (TL)</label>
+        <input type="number" step="0.01" name="uzmanPerHour" value="<%= settings.unitPrices.uzmanPerHour || 0 %>">
+      </div>
+      <div class="field">
+        <label>İSG Uzmanı min. tutar (TL)</label>
+        <input type="number" step="0.01" name="uzmanMinCharge" value="<%= settings.unitPrices.uzmanMinCharge || 0 %>">
+      </div>
+      <div class="field">
+        <label>İşyeri Hemşiresi / saat (TL)</label>
+        <input type="number" step="0.01" name="hemsirePerHour" value="<%= settings.unitPrices.hemsirePerHour || 0 %>">
+      </div>
+      <div class="field">
+        <label>İşyeri Hemşiresi min. tutar (TL)</label>
+        <input type="number" step="0.01" name="hemsireMinCharge" value="<%= settings.unitPrices.hemsireMinCharge || 0 %>">
+      </div>
+    </div>
+    <h3>Mobil Sağlık Taraması - Test Fiyatları (Kişi başı)</h3>
+    <div class="grid-2">
+      <div class="field"><label>Hemogram</label><input type="number" step="0.01" name="hemogramPerEmployee" value="<%= settings.unitPrices.hemogramPerEmployee || 0 %>"></div>
+      <div class="field"><label>Akciğer Grafi</label><input type="number" step="0.01" name="akcigerPerEmployee" value="<%= settings.unitPrices.akcigerPerEmployee || 0 %>"></div>
+      <div class="field"><label>Odyometri</label><input type="number" step="0.01" name="odyometriPerEmployee" value="<%= settings.unitPrices.odyometriPerEmployee || 0 %>"></div>
+      <div class="field"><label>SFT</label><input type="number" step="0.01" name="sftPerEmployee" value="<%= settings.unitPrices.sftPerEmployee || 0 %>"></div>
+      <div class="field"><label>EKG</label><input type="number" step="0.01" name="ekgPerEmployee" value="<%= settings.unitPrices.ekgPerEmployee || 0 %>"></div>
+      <div class="field"><label>Göz</label><input type="number" step="0.01" name="gozPerEmployee" value="<%= settings.unitPrices.gozPerEmployee || 0 %>"></div>
+      <div class="field"><label>AST/ALT</label><input type="number" step="0.01" name="astaltPerEmployee" value="<%= settings.unitPrices.astaltPerEmployee || 0 %>"></div>
+      <div class="field"><label>Üre/Kreatin</label><input type="number" step="0.01" name="urekreatinPerEmployee" value="<%= settings.unitPrices.urekreatinPerEmployee || 0 %>"></div>
+    </div>
+    <h3>İşe Giriş Muayenesi - Test Fiyatları (Kişi başı)</h3>
+    <div class="grid-2">
+      <div class="field"><label>Hemogram</label><input type="number" step="0.01" name="iseGirisHemogramPerEmployee" value="<%= settings.unitPrices.iseGirisHemogramPerEmployee || 0 %>"></div>
+      <div class="field"><label>Akciğer Grafi</label><input type="number" step="0.01" name="iseGirisAkcigerPerEmployee" value="<%= settings.unitPrices.iseGirisAkcigerPerEmployee || 0 %>"></div>
+      <div class="field"><label>Odyometri</label><input type="number" step="0.01" name="iseGirisOdyometriPerEmployee" value="<%= settings.unitPrices.iseGirisOdyometriPerEmployee || 0 %>"></div>
+      <div class="field"><label>SFT</label><input type="number" step="0.01" name="iseGirisSftPerEmployee" value="<%= settings.unitPrices.iseGirisSftPerEmployee || 0 %>"></div>
+      <div class="field"><label>EKG</label><input type="number" step="0.01" name="iseGirisEkgPerEmployee" value="<%= settings.unitPrices.iseGirisEkgPerEmployee || 0 %>"></div>
+      <div class="field"><label>Göz</label><input type="number" step="0.01" name="iseGirisGozPerEmployee" value="<%= settings.unitPrices.iseGirisGozPerEmployee || 0 %>"></div>
+      <div class="field"><label>AST/ALT</label><input type="number" step="0.01" name="iseGirisAstaltPerEmployee" value="<%= settings.unitPrices.iseGirisAstaltPerEmployee || 0 %>"></div>
+      <div class="field"><label>Üre/Kreatin</label><input type="number" step="0.01" name="iseGirisUrekreatinPerEmployee" value="<%= settings.unitPrices.iseGirisUrekreatinPerEmployee || 0 %>"></div>
+    </div>
+    <h3>İlk Yardım Eğitimleri</h3>
+    <div class="grid-2">
+      <div class="field"><label>Temel İlk Yardım (kişi başı)</label><input type="number" step="0.01" name="ilkYardimTemelPerEmployee" value="<%= settings.unitPrices.ilkYardimTemelPerEmployee || 0 %>"></div>
+      <div class="field"><label>Yenileme İlk Yardım (kişi başı)</label><input type="number" step="0.01" name="ilkYardimYenilemePerEmployee" value="<%= settings.unitPrices.ilkYardimYenilemePerEmployee || 0 %>"></div>
+    </div>
+    <button class="btn">Kaydet</button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,8 @@
+<%- include('../partials/header', { title: 'Yönetim' }) %>
+<section class="card">
+  <h2>Yönetim Paneli</h2>
+  <p><a href="/admin/quotes">Teklifler</a> • <a href="/admin/settings">Ayarlar</a></p>
+  <h3>Özet</h3>
+  <p>Toplam teklif: <strong><%= quotes.length %></strong></p>
+</section>
+<%- include('../partials/footer') %>
