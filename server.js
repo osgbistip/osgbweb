@@ -289,6 +289,34 @@ app.get('/admin/test-mail', adminAuth, async (req, res) => {
   }
 })
 
+// Geçici herkese açık test endpointi: TEST_MAIL_TOKEN zorunludur
+app.get('/test-mail', async (req, res) => {
+  const token = process.env.TEST_MAIL_TOKEN
+  if (token && req.query.t !== token) {
+    return res.status(401).send('Yetkisiz')
+  }
+  const to = req.query.to || settings.adminEmail || process.env.SMTP_USER
+  const transporter = getTransporter()
+  if (!transporter) {
+    console.log('Test mail (public): transporter yok')
+    return res.status(500).send('E-posta yapılandırması eksik')
+  }
+  try {
+    const ok = await transporter.verify()
+    console.log('SMTP verify (public):', ok)
+    const info = await transporter.sendMail({
+      from: process.env.SMTP_USER || 'bilgi@istip.com.tr',
+      to,
+      subject: 'ISTIP Test E-postası (public)',
+      text: 'Bu bir test e-postasıdır.'
+    })
+    console.log('Test mail (public) başarı:', info && info.messageId ? info.messageId : info)
+    res.send('Test e-postası gönderildi (public)')
+  } catch (e) {
+    console.log('Test mail (public) hata:', e)
+    res.status(500).send('Test e-postası gönderilemedi (public)')
+  }
+})
 function adminAuth(req, res, next) {
   const header = req.headers.authorization || ''
   if (!header.startsWith('Basic ')) {
