@@ -146,14 +146,22 @@ function calcQuote(service, employees, hazard, extras = {}) {
 }
 
 function getTransporter() {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_SECURE, SMTP_TLS_REJECT_UNAUTHORIZED, SMTP_DEBUG } = process.env
   if (SMTP_HOST && SMTP_PORT && SMTP_USER && SMTP_PASS) {
-    return nodemailer.createTransport({
+    const secure = typeof SMTP_SECURE === 'string' ? SMTP_SECURE === 'true' : Number(SMTP_PORT) === 465
+    const rejectUnauthorized = typeof SMTP_TLS_REJECT_UNAUTHORIZED === 'string' ? SMTP_TLS_REJECT_UNAUTHORIZED !== 'false' : true
+    const options = {
       host: SMTP_HOST,
       port: Number(SMTP_PORT),
-      secure: true,
-      auth: { user: SMTP_USER, pass: SMTP_PASS }
-    })
+      secure,
+      auth: { user: SMTP_USER, pass: SMTP_PASS },
+      tls: { rejectUnauthorized }
+    }
+    if (SMTP_DEBUG === 'true') {
+      options.logger = true
+      options.debug = true
+    }
+    return nodemailer.createTransport(options)
   }
   return null
 }
